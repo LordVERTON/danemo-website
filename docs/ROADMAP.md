@@ -1,6 +1,6 @@
 # DANEMO — Roadmap unique
 
-> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 12/09/2026.
+> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 06/10/2026.
 
 ## Légende
 
@@ -133,3 +133,64 @@
 - [ ] Définir les canaux obligatoires par événement (e-mail, SMS, WhatsApp, portail), les destinataires et le consentement applicable aux messages transactionnels.
 - [ ] Décider si le portail client doit être authentifié.
 - [ ] Choisir les fournisseurs/API de paiement, transporteurs et douanes avant toute intégration.
+
+## P0 — SEO, indexation et acquisition organique
+
+Spécification, état constaté, décisions, matrices et recette : [SEO et acquisition organique](SEO.md). Ces ajouts documentent une implémentation future ; ils ne changent aucun statut métier ci-dessus. Les identifiants SEO ci-dessous servent au suivi des lots, sans compter une seconde fois leurs sous-critères dans la spécification.
+
+- [ ] **SEO-P0-01 — Domaine canonique.** Appliquer la décision PO validée : `https://danemo.be`, sans www ; prévoir la redirection permanente www → sans www, inventorier les aliases et traiter `danemo.app` sans perturber les usages métier/e-mail. Audit Vercel et écarts documentés dans `SEO.md`.
+- [ ] **SEO-P0-02 — Canonicals.** Définir une canonical auto-référente par page publique indexable et aligner Open Graph, JSON-LD et sitemap (base présente : `metadataBase`).
+- [ ] **SEO-P0-03 — Architecture des services.** Créer les pages dédiées de l'architecture PO validée, conserver `/services` comme hub et migrer les liens à ancres avec recette des bookmarks ; les fragments ne permettent pas une redirection serveur spécifique.
+- [ ] **SEO-P0-04 — Service maritime unique.** Appliquer la décision PO définitive : fret maritime et transport maritime sont un seul service, couvert par `/services/fret-maritime` (groupage, conteneurs, Europe–Cameroun, Anvers–Douala). Ne pas créer `/services/transport-maritime`.
+- [ ] **SEO-P0-05 — Suivi public.** Conserver `/tracking`, décision PO validée, sans renommage ; compléter ses metadata/canonical et préserver références, QR, notifications et parcours existants.
+- [ ] **SEO-P0-06 — Metadata.** Compléter les metadata de toutes les pages actuelles et futures selon la matrice ; harmoniser la promesse validée « Réponse sous 48 h ouvrées. » dans metadata, CTA et contenus pertinents (base présente : metadata globales, titles/descriptions de plusieurs pages, dont les layouts serveur contact et tracking).
+- [ ] **SEO-P0-07 — Sitemap et indexation.** Couvrir les seules URL canoniques indexables, remplacer les `new Date()` systématiques par de vraies dates significatives et vérifier robots/noindex/auth (base présente : sitemap et exclusions robots admin/API).
+- [ ] **SEO-P0-08 — Validation factuelle / confiance.** Appliquer les faits PO validés : 4 départs/mois, environ 3 semaines maritime, à partir de 600 €/m³, stockage, négoce, deux entrepôts et réponse commerciale sous 48 h ouvrées. Corriger les cinq occurrences de surface 500 m² recensées sans publier un chiffre non validé ; tâche résiduelle : « Obtenir la surface exacte officiellement publiable. » Préciser les coordonnées, horaires, frais et qualifications restant ouverts.
+- [ ] **SEO-P0-09 — Retrait de l'assurance à 3 %.** Retirer/corriger cette affirmation incorrecte au prochain lot P0, sans la remplacer par 20 %. L'existence de l'assurance est validée ; aucun taux public avant validation par les avocats de l'assiette, couverture, exclusions, franchise, plafond, indemnisation, responsabilités et formulation.
+- [ ] **SEO-P0-10 — Search Console.** Vérifier l'accès à la propriété, capturer la baseline avant implémentation, soumettre le sitemap après déploiement et contrôler canonicals déclarées/choisies et indexation.
+- [ ] **SEO-P0-11 — Google Business Profiles.** Faire confirmer éligibilité, propriété et données des établissements Bruxelles, Douala et Yaoundé ; organiser la gestion humaine des profils et la cohérence NAP.
+- [ ] **SEO-P0-12 — Previews et staging.** Définir et vérifier leur protection et leur non-indexation, y compris les domaines Vercel de preview, sans diffuser de noindex en production.
+
+## P1 — SEO contenu, local et performance
+
+- [ ] **SEO-P1-01 — Données structurées.** Prévoir Organization, WebSite, LocalBusiness pertinent, Service et Article/BlogPosting, strictement conformes au contenu visible ; Product/Offer uniquement pour une offre réelle admissible.
+- [ ] **SEO-P1-02 — Maillage interne.** Appliquer la matrice hub/services/articles, enrichir le footer et éviter les pages orphelines avec des ancres descriptives.
+- [ ] **SEO-P1-03 — Breadcrumbs.** Ajouter un fil d'Ariane visible et son `BreadcrumbList` cohérent sur les pages concernées.
+- [ ] **SEO-P1-04 — À propos.** Créer `/a-propos` avec identité DANEMO SRL, équipe, histoire, photos et informations légales vérifiées.
+- [ ] **SEO-P1-05 — FAQ.** Créer `/faq` pour les utilisateurs, le contenu indexable et le maillage (base présente : questions sur l'accueil), sans promesse de FAQ rich results Google, arrêtés en mai 2026.
+- [ ] **SEO-P1-06 — Pages légales.** Préparer mentions légales, confidentialité, cookies et conditions générales, puis faire valider juridiquement les textes avant publication.
+- [ ] **SEO-P1-07 — Blog.** Réconcilier les 4 articles statiques avec les 2 entrées de `/blog` et les 2 archives ; planifier les 13 sujets et décider la publication CMS/Puck sur des URL stables indexables.
+- [ ] **SEO-P1-08 — Images.** Auditer `images.unoptimized`, les poids et dimensions, formats WebP/AVIF, chargement LCP/différé et alt ; privilégier les photographies originales (base présente : quelques WebP et alt).
+- [ ] **SEO-P1-09 — Core Web Vitals.** Mesurer LCP, INP et CLS mobile sur les pages stratégiques avec données terrain et Lighthouse en complément, sans garantie de classement.
+- [ ] **SEO-P1-10 — Open Graph.** Décliner titres, descriptions et images sociales par page et article, avec Twitter lorsque pertinent (base présente : configuration globale).
+- [ ] **SEO-P1-11 — 404.** Prévoir une page DANEMO utile renvoyant réellement HTTP 404, avec accès aux services, au suivi et au contact.
+- [ ] **SEO-P1-12 — Conversion organique.** Clarifier CTA devis/contact, téléphone, WhatsApp si confirmé, formulaires et attribution des leads dans le respect du consentement applicable.
+- [ ] **SEO-P1-13 — SEO local hors code.** Compléter les profils validés, photos réelles, horaires, avis authentiques et procédure de réponse ; maintenir le NAP sans créer de doorway pages.
+
+## P2 — SEO industrialisation et visibilité IA
+
+- [ ] **SEO-P2-01 — CI SEO.** Planifier les contrôles metadata, canonicals, liens, sitemap, JSON-LD, alt, pages orphelines, redirections et OG ; aucun test à implémenter dans cette tâche documentaire.
+- [ ] **SEO-P2-02 — Suivi 30/60/90 jours.** Comparer à la baseline indexation, trafic, requêtes brand/non-brand, leads, GBP et CWV ; documenter les limites de mesure.
+- [ ] **SEO-P2-03 — Internationalisation.** Préparer URL localisées, lang, hreflang fr/en, canonicals propres et sitemap uniquement lorsque de vraies traductions équivalentes existent (base présente : fondation produit FR/EN).
+- [ ] **SEO-P2-04 — Visibilité Search + IA générative.** Renforcer contenu original, vérifiable et crawlable ; suivre le rapport Generative AI de Search Console s'il est disponible pour DANEMO, sans hacks GEO/AEO ni facteur de ranking attribué à `llms.txt`.
+- [ ] **SEO-P2-05 — Régressions.** Organiser la surveillance des erreurs d'indexation, liens cassés, CWV, changements de canonical, domaines et contenus après déploiement.
+- [ ] **SEO-P2-06 — Décisions SEO.** Maintenir dans `docs/SEO.md` le registre des arbitrages, responsables, sources, dates et preuves de recette ; réexaminer la cannibalisation à partir des données.
+
+## Premier lot d'implémentation SEO P0
+
+**Documentation uniquement dans cette tâche : ne pas modifier le code ni appliquer ces changements à Vercel maintenant.** Les quatre corrections suivantes passent avant les optimisations secondaires lors de la prochaine phase. Elles regroupent les lots SEO-P0 existants et ne sont pas comptées une seconde fois.
+
+1. **P0.1 — Canonicalisation www.danemo.be → danemo.be.** Domaine officiel validé : `https://danemo.be`. Corriger metadataBase, sitemap, robots/URL sitemap, canonicals, OG/Twitter si URL explicite, futurs JSON-LD, liens absolus et configuration Vercel. Après autorisation, remplacer la redirection actuelle inverse par www → sans www. `danemo.app` doit rediriger vers l'apex si aucune fonction produit distincte n'est retenue ; previews non concurrentes.
+2. **P0.2 — Surface d'entrepôt.** 500 m² est incorrect ; cinq occurrences recensées dans l'accueil et les traductions. La fourchette interne d'environ 750–900 m² n'est pas un chiffre publiable. Préférer « nos entrepôts au Cameroun », sans remplacement automatique par 750 ou 900. Tâche résiduelle : **Obtenir la surface exacte officiellement publiable.**
+3. **P0.3 — Assurance à 3 %.** Retirer la mention incorrecte de l'article, sans attendre la clôture juridique et sans la remplacer par 20 %. Le mécanisme existe ; signification du 20 %, assiette, couverture, exclusions, franchise, plafond, indemnisation, responsabilités et formulations restent à valider avec les avocats.
+4. **P0.4 — Hub et pages services.** Restructurer `/services` en hub vers les pages dédiées du §4 de `SEO.md`. Une seule page maritime : `/services/fret-maritime` ; **ne pas créer `/services/transport-maritime`**. Conserver `/tracking`, les parcours métier et les anciens bookmarks à ancres.
+
+Engagement commercial transversal validé : **« Réponse sous 48 h ouvrées. »** Harmoniser metadata, CTA et pages service pertinentes. Toute ancienne promesse publique de 24 h découverte sera une anomalie P0 ; aucune promesse de ce type n'a été identifiée dans les sources publiques textuelles inspectées de cette branche, hors contenu CMS non audité.
+
+Décisions PO résolues : domaine sans www, suivi `/tracking`, service maritime unique, réponse commerciale 48 h ouvrées, stockage, négoce, existence de l'assurance, deux entrepôts au Cameroun, 4 départs/mois, environ 3 semaines maritime et fret à partir de 600 €/m³. Ne plus les présenter comme bloquantes ; les tâches de code restent ouvertes.
+
+Restent à préciser : modalités juridiques d'assurance (y compris signification du 20 %), surface exacte/adresses/horaires/accès-retrait des entrepôts, tarif aérien au kg et modalités après internalisation, frais de magasinage, noms et autorisations de références ambassades/ONG/associations. Le traitement de `danemo.app` dépend encore d'une éventuelle fonction produit distincte.
+
+Audit Vercel : projet lié confirmé `danemo-be`, production branch `main`, production Ready du 01/10/2026 ; apex → www en 301, www et .app en 200. Bulk redirects non consultables avec le forfait courant. L'audit a aussi révélé un effet de bord de `vercel httpstat` : génération automatique d'un jeton de contournement de protection de projet, sans secret affiché ; aucun domaine, redirect ou déploiement modifié. Détails et limites dans [SEO.md](SEO.md).
+
+Workflow futur : code sur `daniel-dev-roadmap` → lint/build → **preview uniquement** → inspection/recette/logs → **validation humaine explicite** → production/promotion seulement sur instruction → vérification domaines, redirections, robots, sitemap et principales pages. Aucune promotion automatique ; attention aux commandes HTTP Vercel susceptibles de générer un jeton.
