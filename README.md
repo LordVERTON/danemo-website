@@ -106,6 +106,7 @@ npm run billing:help
 
 ## Documentation
 
+- [SEO et acquisition organique](docs/SEO.md)
 - [Référentiel des workflows](docs/workflows/README.md) — comportements,
   rôles et règles métier.
 - [Workflows unifiés](docs/WORKFLOWS.md) — vue synthétique des parcours.
