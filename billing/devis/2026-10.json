@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "month": "2026-10",
+  "status": "prepared",
+  "quoteNumber": "DEVIS-2026-10",
+  "invoiceNumber": "FACTURE-2026-10",
+  "issueDate": "2026-10-20",
+  "dueDate": "2026-10-31",
+  "servicePeriod": { "from": "2026-09-02", "to": "2026-10-06" },
+  "taxRate": 0,
+  "issuer": { "name": "Daniel VERTON", "subtitle": "Freelance indépendant" },
+  "recipient": {
+    "name": "DANEMO SRL",
+    "deliveryAddress": ["Rue de la Croix de Pierre 55", "1060 Saint-Gilles", "Bruxelles – Belgique"]
+  },
+  "payment": {
+    "method": "Virement bancaire",
+    "accountHolder": "Dan Verton",
+    "bank": "Boursorama Banque",
+    "iban": "FR76 4061 8803 9300 0401 8431 419",
+    "bic": "BOUSFRPPXXX"
+  },
+  "notes": "Facturation d’octobre 2026 — plateforme danemo.be. Volume facturé : 10 h à 25,00 €/h.",
+  "terms": {
+    "quote": "Devis récapitulatif des prestations réalisées, valable jusqu’au 31/10/2026. Paiement par virement bancaire. La cession des droits d’utilisation intervient après paiement intégral.",
+    "invoice": "Paiement par virement bancaire au plus tard le 31/10/2026. La cession des droits d’utilisation intervient après paiement intégral."
+  },
+  "lineItems": [
+    {
+      "title": "Amélioration des documents et exports logistiques",
+      "detail": "Factures clients, réutilisation des factures existantes et exports de conteneurs enrichis avec le détail des colis.",
+      "quantity": 2,
+      "unitPrice": 25,
+      "commits": ["f5665eb", "11203cf", "93fa66c", "5b40494"]
+    },
+    {
+      "title": "Refonte backend, gestion métier et sécurité",
+      "detail": "Accès API/Supabase, rôles, audit métier, paiements et dépendances.",
+      "quantity": 4,
+      "unitPrice": 25,
+      "commits": ["bdbda76", "be411d7", "3e6a630", "ffc2e8c", "7d74d6c", "3a62f56"]
+    },
+    {
+      "title": "Amélioration UX/UI et parcours opérateur",
+      "detail": "Navigation mobile, tableau de bord, recherche, réception et scan QR.",
+      "quantity": 2,
+      "unitPrice": 25,
+      "commits": ["c333b25", "3862df8", "b7b230c", "cb0ba30", "908cb17"]
+    },
+    {
+      "title": "SEO : audit, stratégie et feuille de route",
+      "detail": "Audit technique, architecture cible, décisions et priorisation SEO. Prestation documentaire.",
+      "quantity": 2,
+      "unitPrice": 25,
+      "commits": ["6430b46", "7afd17d"]
+    }
+  ],
+  "generatedFrom": {
+    "template": "public/Invoice-template.pdf",
+    "branches": ["origin/main", "origin/steve-dev", "origin/steve-dev-prod-backend", "origin/daniel-dev-roadmap"],
+    "remoteHeadsVerifiedOn": "2026-10-20",
+    "scopeConfirmation": "Le demandeur a explicitement demandé d’inclure les travaux antérieurs dans la facturation d’octobre en précisant leur période de réalisation.",
+    "hoursBasis": "Ventilation commerciale du volume de 10 heures demandé ; les commits ne constituent pas un relevé des heures travaillées.",
+    "clientAcceptance": "Aucune acceptation du client enregistrée ; documents préparés à la demande de l’émetteur.",
+    "paymentTermsBasis": "Échéance fixée à la fin du mois de facturation, selon la convention du générateur existant ; coordonnées et taux de taxe repris du modèle fourni."
+  }
+}
