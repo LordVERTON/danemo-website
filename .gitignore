@@ -38,3 +38,4 @@ certificates/
 
 # Documents de facturation et coordonnées bancaires locales
 /billing/
+/public/Invoice-template.pdf
