@@ -1,6 +1,6 @@
 # DANEMO — Roadmap unique
 
-> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 06/10/2026.
+> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 18/11/2026.
 
 ## Légende
 
@@ -121,6 +121,33 @@
 - [ ] Suivre dépendances, correctifs de sécurité et mises à jour Next.js/Supabase avec recette de version.
 - [ ] Mettre en place suivi des erreurs et performances client/serveur, avec alertes actionnables.
 - [ ] Écrire les procédures d’incident : indisponibilité Supabase, échec e-mail/SMS, perte d’accès administrateur et restauration des données.
+
+## P2 — Agents LLM, RAG et recherche vectorielle
+
+### Choix technique pour DANEMO
+
+**Pinecone est retenu parmi FAISS, Pinecone et Weaviate** pour la future recherche vectorielle. Le dépôt utilise Next.js 16.3.4/TypeScript, Supabase et une configuration de déploiement Vercel ; aucun SDK LLM ni moteur vectoriel n'est actuellement déclaré dans `package.json`. Ce choix est une cible de roadmap, pas une intégration livrée ni un service déjà provisionné.
+
+| Solution envisagée | Utilisation réaliste sur ce projet | Décision |
+| --- | --- | --- |
+| **Pinecone** | Service vectoriel géré, accessible depuis le serveur via son SDK Node.js/TypeScript ; index serverless sans moteur à héberger dans l'application. | **Retenu** pour limiter l'exploitation supplémentaire. Valider runtime, région, offre et budget avant mise en service. |
+| **Weaviate** | Weaviate Cloud est utilisable comme service externe ; l'auto-hébergement nécessite une infrastructure dédiée, par exemple Docker/Kubernetes. | Alternative viable si un besoin mesuré justifie de revoir le choix ; aucune instance supplémentaire prévue au premier lot. |
+| **FAISS** | Bibliothèque C++ avec interface Python ; utile pour un prototype local, mais un service, la persistance et la synchronisation de l'index seraient à construire pour cette application web. | Non retenu pour la production actuelle : charge d'intégration et d'exploitation supplémentaire. |
+
+Ce choix est un arbitrage d'architecture pour le périmètre demandé, sans benchmark de coût ou de pertinence à ce stade. Supabase reste la source de vérité des données métier ; Pinecone contiendra un index documentaire reconstruisible. Les statuts, paiements et ETA seront lus dans les outils métier au moment de la demande, avec leurs autorisations, pour éviter les réponses fondées sur une copie périmée.
+
+Références officielles consultées le 18/11/2026 : [SDK Pinecone Node.js/TypeScript](https://docs.pinecone.io/reference/sdks/node/overview), [index serverless Pinecone](https://docs.pinecone.io/guides/indexes/create-an-index), [options de déploiement Weaviate](https://docs.weaviate.io/deploy), [bibliothèque FAISS](https://github.com/facebookresearch/faiss).
+
+### Lots à réaliser dans cet ordre
+
+- [ ] **IA-P2-01 — Cadrage et fournisseurs.** Commencer par un assistant interne pour les collaborateurs : recherche de procédures de réception, explication des statuts, aide au traitement des incidents et préparation de réponses client français/anglais. Définir le corpus autorisé, les responsables de validation et les critères de succès ; sélectionner un modèle LLM et un modèle d'embeddings multilingue selon qualité, latence, coût et traitement des données. L'ouverture au public fera l'objet d'un lot distinct après recette interne.
+- [ ] **IA-P2-02 — Préparation Pinecone.** Prévoir un index serverless et des environnements de test/production isolés, choisir dimension et métrique selon les embeddings retenus, vérifier la région et l'offre disponibles ainsi que le budget. Valider le runtime Node.js de Vercel avec la version du SDK choisie (la documentation actuelle exige Node.js 22 ou ultérieur), puis configurer les clés Pinecone/LLM uniquement côté serveur.
+- [ ] **IA-P2-03 — Ingestion documentaire.** Indexer d'abord les procédures métier validées, FAQ, services et conditions approuvées. Extraire, découper et vectoriser les textes avec identifiant stable, source, langue, version, date et périmètre d'accès ; conserver le lien avec le document d'origine. Prévoir traitement par lots hors requête utilisateur, reprises idempotentes, mise à jour, suppression des fragments obsolètes et réindexation lors d'un changement de modèle. Exclure initialement les données personnelles client et les documents non validés.
+- [ ] **IA-P2-04 — Recherche vectorielle.** Ajouter une recherche sémantique documentaire (« comment réceptionner un colis abîmé ? ») avec extraits et liens sources. Régler nombre de résultats, filtres et pertinence sur des questions métier français/anglais. Conserver la recherche SQL existante pour les références exactes, QR, clients et conteneurs ; prévoir un repli explicite si Pinecone est indisponible.
+- [ ] **IA-P2-05 — RAG avec sources.** Construire le parcours question → recherche des passages autorisés → contexte limité → réponse LLM citant les documents et leur version. Demander une précision ou signaler l'absence d'information lorsque les sources sont insuffisantes ou contradictoires ; ne pas inventer de tarif, délai ou condition d'assurance. Traiter les instructions présentes dans les documents comme du contenu non fiable.
+- [ ] **IA-P2-06 — Agents LLM et outils métier.** Ajouter progressivement un agent d'assistance documentaire utilisant le RAG, puis un agent opérateur capable de consulter une commande, son suivi ou un conteneur via des fonctions métier contrôlées. Commencer en lecture seule et en préparation de brouillons ; définir une liste d'outils autorisés, des schémas d'entrée validés, un nombre maximal d'étapes et des délais limites. Toute future écriture, notification ou modification de statut devra présenter un aperçu et exiger la confirmation de l'opérateur autorisé avant exécution, avec audit et idempotence.
+- [ ] **IA-P2-07 — Autorisations et confidentialité.** Réutiliser les contrôles serveur des collaborateurs et vérifier le droit sur chaque document et chaque objet métier avant transmission au LLM. Appliquer les périmètres d'accès lors de la recherche puis revalider les sources ; les namespaces/filtres Pinecone ne remplacent pas l'autorisation métier et les politiques RLS Supabase ne se propagent pas à l'index externe. Prévoir répercussion des révocations/suppressions, minimisation des données et règles de conservation des conversations.
+- [ ] **IA-P2-08 — Recette et exploitation.** Constituer un jeu de questions métier français/anglais avec sources attendues ; mesurer pertinence de recherche, exactitude, citations, refus faute de source, latence et coût par requête. Tester droits par rôle, accès refusé, source supprimée/périmée, injection d'instructions et panne fournisseur. Fixer seuils d'acceptation, quotas, plafonds de consommation et nombre maximal de tokens ; journaliser les erreurs sans contenu sensible et prévoir désactivation/repli. Recetter sur une preview avant toute activation en production.
 
 ## Formation et décisions attendues
 
