@@ -3,8 +3,8 @@
 
 import { useEffect, useState, useMemo } from "react";
 
-// Date de départ fixe (fuseau horaire explicite : Europe/Brussels = UTC+2 en été)
-const DEPARTURE_DATE = "2026-09-05T15:00:00+02:00";
+// Date de départ de secours (utilisée si l'API ne renvoie rien, ex. en production)
+const FALLBACK_DEPARTURE_DATE = "2026-12-02T15:00:00+02:00";
 
 interface TimeUnitProps {
   value: number;
@@ -25,10 +25,41 @@ function TimeUnit({ value, label }: TimeUnitProps) {
 }
 
 export function Countdown() {
+  const [targetTime, setTargetTime] = useState<number | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
 
   useEffect(() => {
-    const targetTime = new Date(DEPARTURE_DATE).getTime();
+    let cancelled = false;
+
+    const resolveTarget = async () => {
+      try {
+        const res = await fetch("/api/public/upcoming-departure", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          const etd = json?.data?.etd;
+          if (etd) {
+            const t = new Date(etd).getTime();
+            if (!Number.isNaN(t)) {
+              if (!cancelled) setTargetTime(t);
+              return;
+            }
+          }
+        }
+      } catch {
+        // ignore, fallback below
+      }
+      if (!cancelled) setTargetTime(new Date(FALLBACK_DEPARTURE_DATE).getTime());
+    };
+
+    resolveTarget();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (targetTime === null) return;
 
     const update = () => {
       const now = Date.now();
@@ -41,7 +72,7 @@ export function Countdown() {
     const interval = setInterval(update, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [targetTime]);
 
   const timeUnits = useMemo(() => {
     if (remaining === null || remaining <= 0) {
