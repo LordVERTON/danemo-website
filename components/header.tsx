@@ -67,13 +67,11 @@ export default function Header() {
               <Image
                 src="/images/logo-clair.webp"
                 alt="Danemo"
-                width={450}
-                height={328}
+                width={600}
+                height={500}
                 className="h-11 w-auto object-contain"
               />
-              <span className="text-xl font-extrabold tracking-tight text-[#14171a]">
-                DANEMO
-              </span>
+              
             </Link>
 
             <div className="hidden lg:flex items-center gap-1">

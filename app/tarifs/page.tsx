@@ -3,7 +3,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import { Reveal } from "@/components/reveal"
 import Link from "next/link"
-import { ArrowRight, Luggage, Refrigerator, Sofa, Tv } from "lucide-react"
+import { ArrowRight, BoxesIcon, Luggage, Refrigerator, Sofa, Tv } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Tarifs",
@@ -16,10 +16,10 @@ const CATEGORIES = [
     title: "Mobilier & salon",
     icon: Sofa,
     items: [
-      { label: "Canapé 2 places, à partir de", price: "250 €" },
-      { label: "Canapé 3 places, à partir de", price: "350 €" },
-      { label: "Canapé d'angle, à partir de", price: "350 €" },
-      { label: "Salon complet (canapé 2/3 places et table basse)", price: "800 €" },
+      { label: "Canapé 2 places, à partir de", price: "300 €" },
+      { label: "Canapé 3 places, à partir de", price: "400 €" },
+      { label: "Canapé d'angle, à partir de", price: "600 €" },
+      { label: "Salon complet (canapé 2+3 places et table basse)", price: "750 €" },
       { label: "Matelas, à partir de", price: "100 €" },
     ],
   },
@@ -30,17 +30,15 @@ const CATEGORIES = [
       { label: "Congélateur + de 500 litres, à partir de", price: "550 €" },
       { label: "Congélateur 150 – 250 litres, à partir de", price: "275 €" },
       { label: "Congélateur 251 – 490 litres, à partir de", price: "350 €" },
-      { label: "Réfrigérateur 140 cm, à partir de", price: "220 €" },
+      { label: "Réfrigérateur 140 cm, à partir de", price: "250 €" },
       { label: "Réfrigérateur 170 cm, à partir de", price: "280 €" },
       { label: "Réfrigérateur 190 cm, à partir de", price: "310 €" },
-      { label: "Réfrigérateur américain, à partir de", price: "400 €" },
-      { label: "Réfrigérateur de chambre, à partir de", price: "120 €" },
+      { label: "Réfrigérateur américain, à partir de", price: "550 €" },
+      { label: "Réfrigérateur de chambre, à partir de", price: "150 €" },
       { label: "Cuisinière + de 4 foyers, à partir de", price: "175 €" },
-      { label: "Cuisinière − de 4 foyers, à partir de", price: "160 €" },
       { label: "Lave-linge − de 10 kg", price: "180 €" },
-      { label: "Lave-linge 6 – 10 kg", price: "165 €" },
-      { label: "Micro-ondes standard", price: "40 €" },
-      { label: "Groupe électrogène, à partir de", price: "220 €" },
+      { label: "Micro-ondes standard, à partir de", price: "40 €" },
+      { label: "Groupe électrogène, à partir de", price: "250 €" },
     ],
   },
   {
@@ -56,15 +54,23 @@ const CATEGORIES = [
     title: "Bagagerie, mobilité & divers",
     icon: Luggage,
     items: [
-      { label: "Cantine 100 cm", price: "140 €" },
-      { label: "Cantine 80/90 cm", price: "125 €" },
+      { label: "Cantine 100 cm, à partir de ", price: "170 €" },
+      { label: "Cantine 80/90 cm, à partir de ", price: "150 €" },
       { label: "Carreaux (prix par palette)", price: "700 €/m³" },
       { label: "Fût Orange, prix de vente vide", price: "30 €" },
-      { label: "Fût Orange 220 L", price: "170 €" },
-      { label: "Moteur véhicule, à partir de", price: "400 €" },
-      { label: "Vélo adulte", price: "75 €" },
-      { label: "Vélo enfant", price: "35 €" },
+      { label: "Fût Orange 220 L", price: "220 €" },
+      { label: "Moteur véhicule, à partir de", price: "500 €" },
+      { label: "Vélo adulte", price: "100 €" },
+      { label: "Vélo enfant", price: "50 €" },
     ],
+  },
+  {
+    title: "Cartons ",
+    icon: BoxesIcon, 
+    items: [
+      {label: "Carton DANEMO, à partir de ", price:"100 €"},
+      {label: "Carton Banane, à partir de ", price:"40 €"},
+    ] 
   },
 ]
 

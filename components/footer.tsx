@@ -27,11 +27,11 @@ export default function Footer() {
               <Image
                 src="/images/logo-clair.webp"
                 alt="Danemo"
-                width={450}
-                height={328}
-                className="h-10 w-auto object-contain"
+                width={700}
+                height={100}
+                className="h-30 w-auto object-contain "
               />
-              <span className="text-lg font-extrabold tracking-tight text-white">DANEMO</span>
+              
             </Link>
             <p className="text-sm leading-relaxed text-gray-400 max-w-xs">
               Rapprocher plus vite l&apos;Afrique de la diaspora. Depuis plus de cinq ans, votre partenaire de
