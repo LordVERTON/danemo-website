@@ -1,6 +1,6 @@
 # DANEMO — Roadmap unique
 
-> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 12/09/2026.
+> Source de vérité de toutes les tâches produit, métier, UX/UI, qualité et formation. Mise à jour le 25/12/2026.
 
 ## Légende
 
@@ -13,7 +13,7 @@
 - [x] Contrôler les autorisations côté serveur pour toutes les routes sensibles.
 - [x] Appliquer le moindre privilège aux tables Supabase (RLS et droits directs).
 - [x] Corriger la numérotation des factures détectée par le lint SQL.
-- [ ] Finaliser l’audit des secrets : rotation/révocation des anciens identifiants, traitement de la clé PEM locale et purge de l’historique Git après validation.
+- [ ] Finaliser l’audit des secrets : rotation/révocation des anciens identifiants, traitement de la clé PEM locale et purge de l’historique Git après validation. Audit local, prévention et correction du contrôle des sessions réalisés le 24/12/2026. Le 25/12/2026, mot de passe du compte historique existant changé, ancien mot de passe refusé et sessions Supabase révoquées ; compte conservé actif avec rôle inchangé, second compte absent. Autres environnements, révocation des cookies NextAuth, déploiement du correctif, origine de la clé PEM et décision sur la purge restent à traiter : [rapport et procédure](SECRET_AUDIT.md).
 - [ ] Compléter le rate limit en mémoire par une protection WAF/CDN ou un stockage partagé entre instances.
 - [ ] Formaliser mots de passe, récupération, révocation immédiate, revue périodique des rôles et MFA administrateur.
 - [ ] Mettre en place sauvegardes testées, plan de restauration, alertes de santé et journalisation centralisée des erreurs.

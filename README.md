@@ -36,6 +36,7 @@ npm run test:smoke
 - [Tests de workflows](docs/TESTS_WORKFLOWS.md) — prérequis et exécution des
   tests automatisés.
 - [Roadmap](docs/ROADMAP.md) — travaux réalisés et à venir.
+- [Audit des secrets](docs/SECRET_AUDIT.md) — contrôles locaux, constats et procédure de clôture P0.
 
 ## Données et Supabase
 
