@@ -1,5 +1,8 @@
+import 'server-only'
+
 import { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
+import { getActiveStaffUser } from '@/lib/staff-authorization'
 
 export interface AuthenticatedUser {
   id: string
@@ -15,16 +18,20 @@ export async function authenticateRequest(request: NextRequest): Promise<Authent
       secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
     })
 
-    if (!token?.sub || (token.role !== 'admin' && token.role !== 'operator')) return null
+    if (typeof token?.sub !== 'string' || !token.sub) return null
+
+    // A valid cookie can outlive a role change or account deactivation.
+    const staffUser = await getActiveStaffUser(token.sub)
+    if (!staffUser) return null
 
     return {
       id: token.sub,
-      email: token.email || '',
-      role: token.role,
-      name: token.name || token.email?.split('@')[0] || 'Utilisateur',
+      email: staffUser.email || '',
+      role: staffUser.role,
+      name: token.name || staffUser.email?.split('@')[0] || 'Utilisateur',
     }
-  } catch (error) {
-    console.error('Authentication error:', error)
+  } catch {
+    console.error('Authentication verification failed')
     return null
   }
 }
