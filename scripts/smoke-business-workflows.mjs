@@ -2,7 +2,7 @@
  * Smoke test des flux métier essentiels.
  *
  * Usage (après avoir démarré l'application localement) :
- *   $env:SMOKE_TEST_EMAIL='...'; $env:SMOKE_TEST_PASSWORD='...'; node scripts/smoke-business-workflows.mjs
+ *   $env:SMOKE_TEST_EMAIL='<email-test>'; $env:SMOKE_TEST_PASSWORD='<mot-de-passe-test>'; node scripts/smoke-business-workflows.mjs
  *
  * Variables optionnelles :
  *   SMOKE_TEST_BASE_URL=http://127.0.0.1:3000

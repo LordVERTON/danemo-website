@@ -35,6 +35,15 @@ supabase/.temp/
 
 # Sensitive local certificates
 certificates/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Temporary secret-audit and history-rewrite material
+/.security-local/
 
 # Personal developer billing (outside the product scope)
 /output/

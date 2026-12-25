@@ -8,9 +8,9 @@ Dans un premier terminal, démarrer l'application et Supabase local. Dans un sec
 
 ```powershell
 $env:TEST_ADMIN_EMAIL='admin-local@example.test'
-$env:TEST_ADMIN_PASSWORD='mot-de-passe-admin'
+$env:TEST_ADMIN_PASSWORD='<mot-de-passe-admin>'
 $env:TEST_OPERATOR_EMAIL='operator-local@example.test'
-$env:TEST_OPERATOR_PASSWORD='mot-de-passe-operateur'
+$env:TEST_OPERATOR_PASSWORD='<mot-de-passe-operateur>'
 npm run test
 ```
 
